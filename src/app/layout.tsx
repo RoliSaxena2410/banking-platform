@@ -1,18 +1,21 @@
+import ReduxProvider from "@/lib/redux/provider";
 import "./global.css"
 
 export const metadata = {
-    title:  "Pravora",
+    title: "Pravora",
     description: "A modern digital banking platform"
 }
 export default function RootLayout({
     children,
 }: Readonly<{
-    children: React.ReactNode;}>)
-{
+    children: React.ReactNode;
+}>) {
     return (
         <html lang="en">
             <body>
-                {children}
+                <ReduxProvider>
+                    {children}
+                </ReduxProvider>
             </body>
         </html>
     )
